@@ -164,38 +164,55 @@ footer .lg{width:150px;height:74px}
 </div></div></section>
 
 <section id="algos"><div class="w">
-<h2>Algos we offer</h2><p class="sub">Every algo comes with written rules, a fixed stop-loss and a backtest you can read.</p>
-<div class="tabs" role="group" aria-label="Filter algos by market">
-<button aria-pressed="true" data-m="all">All</button><button aria-pressed="false" data-m="crypto">Crypto</button><button aria-pressed="false" data-m="forex">Forex</button><button aria-pressed="false" data-m="stocks">Stocks &amp; options</button>
+<style>.am{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0 0 26px}.am button{font:inherit;cursor:pointer;text-align:center;padding:24px 16px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--tx)}.am i{display:block;font-style:normal;font-size:2.4rem;line-height:1.2}.am b{display:block;font-size:1.15rem;margin:8px 0 4px}.am small{color:var(--mut);font-size:.85rem}.am button[aria-pressed="true"]{border-color:var(--ac2);background:linear-gradient(160deg,color-mix(in srgb,var(--ac2) 28%,var(--card)),var(--card));box-shadow:0 0 34px color-mix(in srgb,var(--ac2) 35%,transparent)}.soon{display:inline-block;background:var(--ac2);color:#14210f;font-weight:800;font-size:.8rem;border-radius:999px;padding:3px 12px}.bt{margin-top:18px}#algos .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 11px;margin:8px 4px 0;font-size:.8rem;font-weight:700;color:var(--ac2)}.hb{grid-column:1/-1;text-align:center;padding:26px 18px;border-radius:18px;border:1px solid var(--ac2);background:linear-gradient(135deg,color-mix(in srgb,var(--ac2) 20%,var(--card)),var(--card))}.hb>b{display:block;font-size:clamp(1.3rem,3.5vw,1.8rem)}.hb p{color:var(--mut);max-width:640px;margin:8px auto 12px}</style>
+<h2>Algos we offer</h2><p class="sub">Pick your market. Rules decide the entry, stop-loss and target.</p>
+<div class="am" role="group" aria-label="Choose market">
+<button type="button" aria-pressed="true" data-p="a-gl"><i>🌍</i><b>Index, Forex, Commodity &amp; Crypto</b><small>Global markets</small></button>
+<button type="button" aria-pressed="false" data-p="a-st"><i>📈</i><b>NSE Stock</b><small>Scanner-driven stock calls</small></button>
+<button type="button" aria-pressed="false" data-p="a-fo"><i>🚀</i><b>NSE F&amp;O</b><span class="soon">Coming soon</span></button>
 </div>
-<div class="g">
-<div class="c al" data-m="crypto"><div class="ic">₿</div><b>Crypto trend algo</b><p>Follows the direction of Bitcoin and Ethereum with a trailing stop. Runs 24/7.</p><span class="tag">Trend</span><span class="tag">BTC, ETH</span></div>
-<div class="c al" data-m="crypto"><div class="ic">🧱</div><b>Crypto grid algo</b><p>Places buy and sell orders in a price range to collect small moves in sideways markets.</p><span class="tag">Grid</span><span class="tag">Top coins</span></div>
-<div class="c al" data-m="forex"><div class="ic">💱</div><b>Forex session algo</b><p>Trades major pairs during London and New York sessions with a strict stop-loss.</p><span class="tag">Intraday</span><span class="tag">Majors</span></div>
-<div class="c al" data-m="stocks"><div class="ic">📈</div><b>Nifty and Bank Nifty intraday</b><p>Rule-based entries and exits on index futures and options, closed before market end.</p><span class="tag">Intraday</span><span class="tag">NSE</span></div>
-<div class="c al" data-m="stocks"><div class="ic">📊</div><b>Positional stock algo</b><p>Holds liquid shares for days to weeks based on trend and volume rules.</p><span class="tag">Positional</span><span class="tag">NSE</span></div>
-<div class="c al" data-m="all"><div class="ic">🧪</div><b>Backtesting service</b><p>Bring your own idea. We test it on past data before you risk any money.</p><span class="tag">Custom</span></div>
-</div></div></section>
+<div id="a-gl" class="g"><div class="hb"><b>World markets, one rule book</b><p>Indices, forex, gold, silver, energy and crypto. The scanner watches them together and gives each signal an entry, stop-loss and target.</p><span class="tag">US30, US500, UK100</span><span class="tag">Major forex pairs</span><span class="tag">Gold and silver</span><span class="tag">Crude and gas</span><span class="tag">BTC and ETH</span></div><div class="c"><div class="ic">🔎</div><b>Global market scanner</b><p>Checks your MT4 Market Watch against several conditions, so you do not have to sit on every chart.</p><span class="tag">Scanner</span></div><div class="c"><div class="ic">⚙️</div><b>MT4 order automation</b><p>Places the order and manages stop-loss and target by rule, without hesitation or late clicks.</p><span class="tag">MT4</span></div><div class="c"><div class="ic">🥇</div><b>Index and commodity signals</b><p>World indices, metals and energy, each signal with its exit levels decided in advance.</p><span class="tag">Signals</span></div><div class="c" data-m="crypto"><div class="ic">₿</div><b>Crypto trend algo</b><p>Follows the direction of Bitcoin and Ethereum with a trailing stop. Runs 24/7.</p><span class="tag">Trend</span><span class="tag">BTC, ETH</span></div><div class="c" data-m="crypto"><div class="ic">🧱</div><b>Crypto grid algo</b><p>Places buy and sell orders in a price range to collect small moves in sideways markets.</p><span class="tag">Grid</span><span class="tag">Top coins</span></div><div class="c" data-m="forex"><div class="ic">💱</div><b>Forex session algo</b><p>Trades major pairs during London and New York sessions with a strict stop-loss.</p><span class="tag">Intraday</span><span class="tag">Majors</span></div></div>
+<div id="a-st" class="g" hidden><div class="hb"><b>Your NSE watchlist, scanned for you</b><p>Stop flipping through charts one by one. Each call comes with entry, stop-loss and target.</p><span class="tag">Intraday</span><span class="tag">Positional</span><span class="tag">MT4 Market Watch</span></div><div class="c"><div class="ic">🔎</div><b>Watchlist scanner</b><p>Checks the NSE stocks in your MT4 Market Watch against several conditions, so you do not flip through charts one by one.</p><span class="tag">Scanner</span></div><div class="c"><div class="ic">⚙️</div><b>Order automation</b><p>Places the entry, then manages stop-loss and target by rule.</p><span class="tag">Intraday</span></div><div class="c" data-m="stocks"><div class="ic">📊</div><b>Positional stock algo</b><p>Holds liquid shares for days to weeks based on trend and volume rules.</p><span class="tag">Positional</span><span class="tag">NSE</span></div></div>
+<div id="a-fo" class="g" hidden><div class="c"><div class="ic">⏳</div><b>NSE futures and options</b><p>We are building algos for Nifty, Bank Nifty and F&amp;O stocks. Send us a message to hear when they open.</p><span class="tag">Coming soon</span></div></div>
+<div class="g bt"><div class="c" data-m="all"><div class="ic">🧪</div><b>Backtesting service</b><p>Bring your own idea. We test it on past data before you risk any money.</p><span class="tag">Custom</span></div></div>
+<script>
+(function(){var b=document.querySelectorAll(".am button");b.forEach(function(x){x.onclick=function(){b.forEach(function(y){var on=y===x;y.setAttribute("aria-pressed",on);document.getElementById(y.dataset.p).hidden=!on})}})})();
+</script>
+<style>#a-gl[hidden],#a-st[hidden],#a-fo[hidden]{display:none}</style>
+</div></section>
 
 <section id="signals" class="alt"><div class="w">
 <h2>Live signals</h2><p class="sub" id="ls-msg" role="status">Loading signals…</p>
 <style>#ls{overflow-x:auto}#ls table{width:100%;border-collapse:collapse;background:var(--card)}#ls th,#ls td{padding:12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}#ls .BUY{color:#2fbf71;font-weight:700}#ls .SELL{color:#ef6461;font-weight:700}</style>
-<div id="ls" hidden><table><thead><tr><th>Time (IST)</th><th>Symbol</th><th>Signal</th><th>Entry</th><th>Stop-loss</th><th>Target</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+<div id="ls" hidden><table><thead><tr><th>Time (IST)</th><th>Symbol</th><th>Signal</th><th>Entry</th><th>Stop-loss</th><th>Target</th><th>Qty</th><th>Profit / Loss (₹)</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+<p id="ls-tot" style="text-align:center;font-weight:700;margin-top:12px"></p>
+<p style="text-align:center;font-size:.75rem;color:var(--mut)">Qty is sized for ₹1,000 risk per trade. Profit and loss are calculated from signal levels before charges and slippage, not from actual trades.</p>
 <p style="margin-top:12px;text-align:center;font-size:.75rem;color:var(--mut)">For educational purpose only. Not investment advice. Trading carries risk of loss.</p>
 <script>
 (function(){
 var SIGNALS_URL="https://aspalgo-live-default-rtdb.asia-southeast1.firebasedatabase.app/signals.json"; /* Firebase use panna: https://YOUR-PROJECT.firebaseio.com/signals.json */
 var box=document.getElementById("ls"),msg=document.getElementById("ls-msg"),body=box.querySelector("tbody");
-function load(){
- fetch(SIGNALS_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-  var rows=(d&&d.signals)||[],old=!d||Date.now()-d.updated*1000>120000;
-  body.textContent="";
-  rows.forEach(function(x){var tr=body.insertRow();["time","symbol","signal","entry","stop_loss","target","status"].forEach(function(k){var c=tr.insertCell();c.textContent=x[k]||"-";if(k==="signal"&&(x[k]==="BUY"||x[k]==="SELL"))c.className=x[k]})});
-  box.hidden=!rows.length;
-  msg.textContent=!rows.length?"No signals right now.":(old?"Not live. Last updated ":"Live. Updated ")+new Date(d.updated*1000).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"});
- }).catch(function(){box.hidden=true;msg.textContent="Signals are not available right now."});
+var last=null;
+function show(){
+ var d=last,rows=(d&&d.signals)||[];
+ body.textContent="";
+ rows.forEach(function(x){var tr=body.insertRow();["time","symbol","signal","entry","stop_loss","target","qty","pnl","status"].forEach(function(k){var c=tr.insertCell();c.textContent=x[k]||"-";if(k==="signal"&&(x[k]==="BUY"||x[k]==="SELL"))c.className=x[k];if(k==="pnl"&&x[k]&&x[k].length>1)c.className=x[k][0]==="+"?"BUY":"SELL"})});
+ box.hidden=!rows.length;
+ var tot=rows.reduce(function(a,x){return a+(Number(x.pnl)||0)},0);
+ document.getElementById("ls-tot").textContent=rows.length?"Total of listed signals: "+(tot>0?"+":"")+tot.toLocaleString("en-IN"):"";
+ if(!d){msg.textContent="No signals right now.";return}
+ var t=new Date(d.updated*1000).toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"}),old=Date.now()-d.updated*1000>120000;
+ msg.textContent=(rows.length?"":"No signals right now. ")+(old?"Not live. Last updated ":"Live. Updated ")+t;
 }
-load();setInterval(load,5000);
+function load(){
+ fetch(SIGNALS_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){last=d;show()}).catch(function(){box.hidden=true;msg.textContent="Signals are not available right now."});
+}
+load();
+if(window.EventSource){
+ /* Firebase pudhu data vandhadhum udane anuppum */
+ new EventSource(SIGNALS_URL).addEventListener("put",function(e){var m=JSON.parse(e.data);if(m.path==="/"){last=m.data;show()}else load()});
+ setInterval(load,60000);
+}else setInterval(load,3000);
 })();
 </script>
 </div></section>
@@ -336,7 +353,7 @@ var tb=document.querySelector('#rt tbody');
 D.forEach(function(d){var tr=document.createElement('tr');tr.dataset.r=d[4]?'t':d[5]?'s':'n';
 d.forEach(function(v,i){var td=document.createElement('td');td.textContent=v;
 td.className=i==8||i==9?(String(v).charAt(0)=='+'?'g':String(v).charAt(0)=='-'&&v!='-'?'r':'m'):(i>0&&i<7&&v==0?'m':'');tr.appendChild(td)});tb.appendChild(tr)});
-var rt=document.querySelectorAll('.tabs')[1].querySelectorAll('button');
+var rt=document.querySelectorAll('#results .tabs button');
 rt.forEach(function(t){t.onclick=function(){rt.forEach(function(x){x.setAttribute('aria-pressed',x===t)});
 tb.querySelectorAll('tr').forEach(function(r){r.hidden=!(t.dataset.r==='all'||r.dataset.r===t.dataset.r)})}});
 var dl=document.getElementById('dlg');document.getElementById('zoom').onclick=function(){dl.querySelector('img').src=document.querySelector('#zoom img').src;dl.showModal()};
